@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14px;
+            margin: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .header img {
+            width: 120px;
+            float: left;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin: 0;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #000;
+            padding: 5px;
+            text-align: center;
+        }
+
+        td[colspan] {
+            text-align: left;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .export-btn {
+            float: right;
+            border: 1px solid #000;
+            padding: 6px 10px;
+            text-decoration: none;
+            color: #000;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .info-table td {
+            height: 30px;
+        }
+
+        .detail-table th {
+            background: #f5f5f5;
+        }
+
+        @media print {
+
+            .export-btn {
+                display: none;
+            }
+
+            body {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <img src="logo.png" alt="Logo">
+
+        <h1>THỐNG KÊ SỐ LIỆU NHẬT KÝ TRỘN</h1>
+
+    </div>
+
+    <!-- EXPORT -->
+    <a class="export-btn"
+       download="RptTron.xls"
+       onclick="
+            if(!this.href)
+            this.href='data:application/vnd.ms-excel,'+
+            document.body.innerHTML.replace(/ /g, '%20')
+       ">
+        Kết xuất Excel
+    </a>
+
+    <!-- THÔNG TIN -->
+    <table class="info-table" id="tblData">
+
+        <tr>
+            <td colspan="3">
+                NGÀY TRỘN:
+            </td>
+
+            <td colspan="2">
+                CA TRỘN:
+            </td>
+
+            <td colspan="3">
+                MÁY TRỘN:
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="3">
+                NGƯỜI TRỘN:
+            </td>
+
+            <td colspan="2">
+                KẾ HOẠCH TRỘN:
+            </td>
+
+            <td colspan="3">
+                GHI CHÚ:
+            </td>
+        </tr>
+
+        <!-- HEADER DETAIL -->
+        <tr class="detail-table">
+
+            <th style="width:120px">
+                STT
+            </th>
+
+            <th >
+                Phân loại nguyên liệu
+            </th>
+
+            <th style="width:120px">
+                Số lượng bao
+            </th>
+
+            <th  colspan="2"  style="width:220px">
+                Thời gian đổ
+            </th>
+
+            <th colspan="2" style="width:150px">
+                Ghi chú
+            </th>
+        </tr>
+
+    </table>
+
+</body>
+
+</html>

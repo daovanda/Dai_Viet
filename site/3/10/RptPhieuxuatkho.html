@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+
+    <title>Phiếu yêu cầu xuất kho</title>
+
+    <style>
+
+        body{
+            font-family:'Times New Roman', Times, serif;
+            font-size:13px;
+            margin:20px;
+        }
+
+        .btn-export{
+            float:right;
+            padding:6px 12px;
+            border:1px solid #000;
+            background:#fff;
+            cursor:pointer;
+            margin-bottom:10px;
+        }
+
+        .btn-export:hover{
+            background:#f0f0f0;
+        }
+
+        .rpt-header{
+            text-align:center;
+            margin-bottom:4px;
+        }
+
+        .rpt-header h1{
+            margin:0;
+            font-size:22px;
+            font-weight:bold;
+            text-transform:uppercase;
+        }
+
+        .hd-sub{
+            display:flex;
+            justify-content:space-between;
+            margin:4px 40px 12px 40px;
+            font-weight:bold;
+            font-style:italic;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:8px;
+        }
+
+        th, td{
+            border:1px solid #000;
+            padding:5px;
+            vertical-align:middle;
+        }
+
+        .center{
+            text-align:center;
+        }
+
+        .left{
+            text-align:left;
+        }
+
+        #tblData thead td{
+            font-weight:bold;
+            background:#cce5ff;
+            text-align:center;
+        }
+
+        #tblData tbody tr{
+            height:32px;
+        }
+
+        .sign-table{
+            margin-top:12px;
+        }
+
+        .sign-table td{
+            border:none;
+            text-align:center;
+            padding:2px 4px;
+            line-height:1.4;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <button class="btn-export" onclick="exportExcel()">
+        Kết xuất Excel
+    </button>
+
+    <div id="reportContent">
+
+        <div class="rpt-header">
+            <h1>Phiếu yêu cầu xuất kho</h1>
+        </div>
+
+        <div class="hd-sub">
+            <span id="hdBP"></span>
+            <span id="hdNgay"></span>
+        </div>
+
+        <table>
+            <tr>
+                <td width="20%">
+                    <b>Người lập phiếu</b>
+                </td>
+
+                <td id="hdNguoiLap"></td>
+            </tr>
+        </table>
+
+        <table id="tblData">
+
+            <thead>
+                <tr>
+                    <td width="4%">STT</td>
+                    <td width="12%">Mã hàng</td>
+                    <td width="24%">Tên hàng hóa / dịch vụ</td>
+                    <td width="7%">ĐVT</td>
+                    <td width="10%">SL yêu cầu</td>
+                    <td width="11%">SL cần theo bao</td>
+                    <td width="13%">Số lượng thực xuất</td>
+                    <td width="12%">Ghi chú</td>
+                    <td width="7%">Tồn kho đầu kỳ</td>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td></td><td></td><td></td><td></td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                </tr>
+
+                <tr>
+                    <td></td><td></td><td></td><td></td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                </tr>
+
+                <tr>
+                    <td></td><td></td><td></td><td></td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                </tr>
+
+                <tr>
+                    <td></td><td></td><td></td><td></td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                </tr>
+
+                <tr>
+                    <td></td><td></td><td></td><td></td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <table>
+
+            <tr>
+                <td class="left">
+                    <b>Ghi chú:</b>
+                </td>
+            </tr>
+
+            <tr height="50">
+                <td></td>
+            </tr>
+
+        </table>
+
+        <table class="sign-table">
+
+            <tr>
+                <td width="33%">
+                    <b>Người lập phiếu</b>
+                </td>
+
+                <td width="33%">
+                    <b>Thủ kho</b>
+                </td>
+
+                <td width="34%">
+                    <b>Quản lý sản xuất</b>
+                </td>
+            </tr>
+
+            <tr height="60">
+
+                <td id="hdNguoiLapSign"
+                    style="color:#555;font-style:italic">
+                </td>
+
+                <td></td>
+                <td></td>
+
+            </tr>
+
+            <tr>
+                <td>(Ký, ghi rõ họ tên)</td>
+                <td>(Ký, ghi rõ họ tên)</td>
+                <td>(Ký, ghi rõ họ tên)</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <script>
+
+        function exportExcel(){
+
+            var content = document.getElementById("reportContent").outerHTML;
+
+            var today = new Date();
+
+            var d = String(today.getDate()).padStart(2,'0');
+            var m = String(today.getMonth() + 1).padStart(2,'0');
+            var y = today.getFullYear();
+
+            var fileName =
+                "phieuxuatkho_" +
+                d + "." + m + "." + y + ".xls";
+
+            var html =
+                '<html xmlns:o="urn:schemas-microsoft-com:office:office"' +
+                ' xmlns:x="urn:schemas-microsoft-com:office:excel"' +
+                ' xmlns="http://www.w3.org/TR/REC-html40">' +
+                '<head>' +
+                '<meta charset="UTF-8">' +
+                '</head>' +
+                '<body>' +
+                content +
+                '</body>' +
+                '</html>';
+
+            var blob = new Blob(
+                ['\ufeff', html],
+                { type:'application/vnd.ms-excel' }
+            );
+
+            var link = document.createElement("a");
+
+            link.href = URL.createObjectURL(blob);
+
+            link.download = fileName;
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            document.body.removeChild(link);
+        }
+
+    </script>
+
+</body>
+</html>
